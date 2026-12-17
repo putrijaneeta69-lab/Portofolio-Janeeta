@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Mini CMS — Janeeta Najla Raissa Putri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS v2 CDN (Siap pakai saat integrasi database) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body id="admin-page">
+  <main id="admin-main" class="container storybook-container">
+    <!-- Section Login (Tampil jika BELUM login) -->
+    <section id="login-section" class="section login-section">
+      <div id="login-card" class="card login-card">
+        <div class="admin-ornament" aria-hidden="true">
+          <svg viewBox="0 0 180 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 17H66M114 17H168" stroke="#4E682B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4" />
+            <circle cx="90" cy="17" r="9" fill="#E2959E" stroke="#4E682B" stroke-width="1.8" />
+            <circle cx="72" cy="17" r="4" fill="#7A9E47" stroke="#4E682B" stroke-width="1.4" />
+            <circle cx="108" cy="17" r="4" fill="#7A9E47" stroke="#4E682B" stroke-width="1.4" />
+          </svg>
+        </div>
+        <h1 id="login-title" class="greeting-display admin-script-title">Admin Login</h1>
+        <p id="login-subtitle" class="section-subtitle">
+          Masuk untuk mengelola catatan Jurnal Rute Gowes, Playlist &amp; Rekomendasi Camilan.
+        </p>
+
+        <form id="login-form" class="stack-form">
+          <div id="login-email-group" class="form-group">
+            <label for="login-email" class="form-label">Email</label>
+            <input
+              id="login-email"
+              class="form-input"
+              type="email"
+              name="email"
+              placeholder="admin@contoh.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div id="login-password-group" class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input
+              id="login-password"
+              class="form-input"
+              type="password"
+              name="password"
+              placeholder="Masukkan password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <p id="login-error" class="form-feedback error hidden" role="alert"></p>
+
+          <div id="login-actions" class="form-actions">
+            <button id="login-btn" class="btn btn-primary" type="submit">Masuk</button>
+            <a id="login-back-link" class="btn btn-outline" href="index.html">Kembali ke Beranda</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil jika SUDAH login) -->
+    <section id="cms-dashboard" class="section cms-dashboard hidden">
+      <header id="admin-header" class="admin-header card">
+        <div id="admin-header-info">
+          <h1 id="dashboard-title" class="greeting-display admin-script-title">Dashboard Mini CMS</h1>
+          <p id="admin-user-email" class="section-subtitle">Masuk sebagai Admin</p>
+        </div>
+        <div id="admin-header-actions" class="admin-header-actions">
+          <a id="back-to-home-link" class="btn btn-outline" href="index.html">Lihat Halaman Publik</a>
+          <button id="logout-btn" class="btn btn-danger" type="button">Logout</button>
+        </div>
+      </header>
+
+      <!-- Form Tambah Konten (Create) -->
+      <section id="add-content-section" class="card admin-panel">
+        <h2 id="add-content-title" class="panel-title">Tambah Konten Baru</h2>
+        <form id="add-content-form" class="stack-form">
+          <div id="content-title-group" class="form-group">
+            <label for="content-title" class="form-label">Judul</label>
+            <input
+              id="content-title"
+              class="form-input"
+              type="text"
+              name="title"
+              placeholder="Contoh: Rute Gowes Pagi Taman Kota"
+              required
+            />
+          </div>
+
+          <div id="content-category-group" class="form-group">
+            <label for="content-category" class="form-label">Kategori</label>
+            <input
+              id="content-category"
+              class="form-input"
+              type="text"
+              name="category"
+              list="category-suggestions"
+              placeholder="Contoh: Rute Gowes, Playlist Musik, Rekomendasi Camilan"
+              required
+            />
+            <datalist id="category-suggestions">
+              <option value="Rute Gowes"></option>
+              <option value="Playlist Musik"></option>
+              <option value="Rekomendasi Camilan"></option>
+            </datalist>
+          </div>
+
+          <div id="content-image-group" class="form-group">
+            <label for="content-image-url" class="form-label">URL Gambar (Opsional)</label>
+            <input
+              id="content-image-url"
+              class="form-input"
+              type="url"
+              name="image_url"
+              placeholder="https://contoh.com/gambar.jpg (kosongkan untuk placeholder otomatis)"
+            />
+          </div>
+
+          <div id="content-summary-group" class="form-group">
+            <label for="content-summary" class="form-label">Ringkasan Singkat</label>
+            <textarea
+              id="content-summary"
+              class="form-textarea"
+              name="summary"
+              rows="2"
+              placeholder="Ringkasan singkat yang tampil di kartu halaman publik..."
+              required
+            ></textarea>
+          </div>
+
+          <div id="content-body-group" class="form-group">
+            <label for="content-body" class="form-label">Isi Lengkap</label>
+            <textarea
+              id="content-body"
+              class="form-textarea"
+              name="content"
+              rows="5"
+              placeholder="Tulis catatan lengkap, daftar lagu, atau ulasan camilan di sini..."
+              required
+            ></textarea>
+          </div>
+
+          <p id="form-feedback" class="form-feedback hidden" role="status"></p>
+
+          <div id="add-content-actions" class="form-actions">
+            <button id="submit-content-btn" class="btn btn-primary" type="submit">Simpan Konten</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+      <section id="admin-content-section" class="card admin-panel">
+        <h2 id="manage-content-title" class="panel-title">Daftar Konten</h2>
+        <div id="admin-content-list" class="admin-content-list" aria-live="polite">
+          <!-- Daftar item konten dirender oleh app.js -->
+        </div>
+        <p id="admin-empty-state" class="empty-state hidden">
+          Belum ada konten tersimpan. Tambahkan konten baru melalui form di atas.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="rabbit-ribbon" aria-hidden="true"></div>
+    <div class="container footer-content">
+      <p class="copyright-text">&copy; 2026 Janeeta Najla Raissa Putri — Mini CMS.</p>
+      <a class="admin-link" href="index.html">Kembali ke Portofolio</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

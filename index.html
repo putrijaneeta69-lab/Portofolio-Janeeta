@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Janeeta Najla Raissa Putri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS v2 CDN (Siap pakai saat integrasi database) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body id="public-page">
+  <main id="public-main" class="container storybook-container">
+    <!-- 1. Hero Section (Maximalist Scrapbook Collage Cover) -->
+    <section id="hero-section" class="section hero-section">
+      <div class="hero-collage" aria-hidden="true">
+        <!-- z-1: Tirai hijau kiri atas -->
+        <svg class="corner-curtain" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0 0H210C185 45 145 78 92 98C58 111 26 138 0 175V0Z"
+            fill="#7A9E47"
+            stroke="#4E682B"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M0 0H145C120 42 86 68 42 88C24 96 10 112 0 130V0Z"
+            fill="#4E682B"
+            fill-opacity="0.28"
+          />
+          <path
+            d="M10 148C32 135 50 118 78 106C116 89 156 62 192 14"
+            stroke="#FFFDF5"
+            stroke-width="2"
+            stroke-dasharray="4 6"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <!-- z-1: Prangko kelinci kanan atas -->
+        <div class="corner-stamp">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect
+              x="10"
+              y="10"
+              width="100"
+              height="100"
+              rx="14"
+              fill="#E8B872"
+              stroke="#4E682B"
+              stroke-width="2.5"
+              stroke-dasharray="5 4"
+            />
+            <rect
+              x="18"
+              y="18"
+              width="84"
+              height="84"
+              rx="10"
+              fill="#FDF8C4"
+              stroke="#C85A68"
+              stroke-width="1.8"
+            />
+            <!-- Siluet kelinci melompat -->
+            <path
+              d="M42 74C38 74 35 71 35 67C35 63 39 60 44 60C48 60 51 57 54 53C57 48 63 46 69 47C70 40 67 32 70 28C72 25 75 28 75 34C76 31 79 27 82 29C84 31 82 39 78 46C83 47 87 51 87 56C87 60 84 63 79 64C76 64 74 63 72 62C69 66 64 70 59 73C63 76 66 80 65 83C64 85 59 84 55 80C50 81 46 77 42 74Z"
+              fill="#FFFDF5"
+              stroke="#4E682B"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <circle cx="77" cy="52" r="1.8" fill="#C85A68" />
+          </svg>
+        </div>
+
+        <!-- z-2: Untaian mutiara merah muda kiri & kanan atas -->
+        <svg class="pearl-garland pearl-left" viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 12C58 72 155 88 250 38" stroke="#4E682B" stroke-width="1.6" stroke-linecap="round" />
+          <g fill="#E2959E" stroke="#4E682B" stroke-width="1.2">
+            <circle cx="20" cy="24" r="6" />
+            <circle cx="42" cy="43" r="6.5" />
+            <circle cx="67" cy="57" r="7" />
+            <circle cx="95" cy="66" r="7.5" />
+            <circle cx="125" cy="71" r="7.5" />
+            <circle cx="155" cy="70" r="7" />
+            <circle cx="185" cy="64" r="6.5" />
+            <circle cx="213" cy="54" r="6" />
+            <circle cx="238" cy="43" r="5.5" />
+          </g>
+          <g fill="#FFFDF5">
+            <circle cx="18" cy="22" r="1.8" />
+            <circle cx="65" cy="55" r="2" />
+            <circle cx="123" cy="69" r="2.2" />
+            <circle cx="183" cy="62" r="1.8" />
+          </g>
+        </svg>
+
+        <svg class="pearl-garland pearl-right" viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 38C105 88 202 72 252 12" stroke="#4E682B" stroke-width="1.6" stroke-linecap="round" />
+          <g fill="#E2959E" stroke="#4E682B" stroke-width="1.2">
+            <circle cx="22" cy="43" r="5.5" />
+            <circle cx="47" cy="54" r="6" />
+            <circle cx="75" cy="64" r="6.5" />
+            <circle cx="105" cy="70" r="7" />
+            <circle cx="135" cy="71" r="7.5" />
+            <circle cx="165" cy="66" r="7.5" />
+            <circle cx="193" cy="57" r="7" />
+            <circle cx="218" cy="43" r="6.5" />
+            <circle cx="240" cy="24" r="6" />
+          </g>
+          <g fill="#FFFDF5">
+            <circle cx="73" cy="62" r="1.8" />
+            <circle cx="133" cy="69" r="2.2" />
+            <circle cx="191" cy="55" r="2" />
+            <circle cx="238" cy="22" r="1.8" />
+          </g>
+        </svg>
+
+        <!-- z-1: Ilustrasi flora & katak hijau kiri bawah -->
+        <svg class="corner-flora corner-flora-left" viewBox="0 0 190 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Daun & bunga lili merah muda -->
+          <path d="M16 140C28 102 45 78 72 58" stroke="#4E682B" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M14 115C38 98 62 104 75 128C48 134 28 132 14 115Z" fill="#7A9E47" stroke="#4E682B" stroke-width="2" />
+          <path d="M72 58C56 44 58 24 76 22C82 36 82 48 72 58Z" fill="#E2959E" stroke="#4E682B" stroke-width="2" />
+          <path d="M72 58C76 36 94 26 108 38C96 52 84 58 72 58Z" fill="#C85A68" stroke="#4E682B" stroke-width="2" />
+          <path d="M72 58C86 52 104 56 106 72C90 74 78 68 72 58Z" fill="#E2959E" stroke="#4E682B" stroke-width="2" />
+          <circle cx="75" cy="56" r="4" fill="#F59B38" />
+          <!-- Katak hijau dongeng -->
+          <ellipse cx="130" cy="116" rx="28" ry="19" fill="#7A9E47" stroke="#4E682B" stroke-width="2.2" />
+          <circle cx="117" cy="96" r="7" fill="#7A9E47" stroke="#4E682B" stroke-width="2" />
+          <circle cx="141" cy="96" r="7" fill="#7A9E47" stroke="#4E682B" stroke-width="2" />
+          <circle cx="117" cy="96" r="2.6" fill="#4E682B" />
+          <circle cx="141" cy="96" r="2.6" fill="#4E682B" />
+          <path d="M119 114C126 120 134 120 141 114" stroke="#4E682B" stroke-width="2" stroke-linecap="round" />
+          <circle cx="113" cy="112" r="3.5" fill="#E2959E" />
+          <circle cx="146" cy="112" r="3.5" fill="#E2959E" />
+        </svg>
+
+        <!-- z-1: Ilustrasi mawar & lili kanan bawah -->
+        <svg class="corner-flora corner-flora-right" viewBox="0 0 190 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M168 140C152 102 134 80 105 62" stroke="#4E682B" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M174 118C148 100 124 106 112 130C138 136 160 132 174 118Z" fill="#7A9E47" stroke="#4E682B" stroke-width="2" />
+          <!-- Mawar vintage -->
+          <circle cx="102" cy="60" r="22" fill="#C85A68" stroke="#4E682B" stroke-width="2" />
+          <path d="M92 56C96 48 110 48 113 58C115 66 102 72 95 66C90 61 95 53 103 55" stroke="#FFFDF5" stroke-width="2" stroke-linecap="round" />
+          <!-- Kuncup lili kecil -->
+          <ellipse cx="64" cy="92" rx="14" ry="9" transform="rotate(-24 64 92)" fill="#E2959E" stroke="#4E682B" stroke-width="2" />
+          <circle cx="136" cy="48" r="10" fill="#E2959E" stroke="#4E682B" stroke-width="1.8" />
+        </svg>
+      </div>
+
+      <!-- z-3: Bingkai cermin oval berukir Baroque/Rococo utama -->
+      <div class="hero-frame-wrapper">
+        <!-- z-4: Kupu-kupu di kiri bingkai -->
+        <svg class="hero-butterfly" viewBox="0 0 70 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            class="butterfly-wing"
+            d="M34 32C22 12 6 10 8 27C10 38 24 38 34 32Z"
+            fill="#E2959E"
+            stroke="#4E682B"
+            stroke-width="2"
+          />
+          <path
+            class="butterfly-wing"
+            d="M34 32C22 36 12 48 21 54C29 58 34 45 34 32Z"
+            fill="#C85A68"
+            stroke="#4E682B"
+            stroke-width="2"
+          />
+          <path
+            class="butterfly-wing"
+            d="M36 32C48 12 64 10 62 27C60 38 46 38 36 32Z"
+            fill="#74B9D8"
+            stroke="#4E682B"
+            stroke-width="2"
+          />
+          <path
+            class="butterfly-wing"
+            d="M36 32C48 36 58 48 49 54C41 58 36 45 36 32Z"
+            fill="#9B8AC4"
+            stroke="#4E682B"
+            stroke-width="2"
+          />
+          <rect x="33" y="20" width="4" height="24" rx="2" fill="#4E682B" />
+          <path d="M34 20C30 13 26 11 24 12M36 20C40 13 44 11 46 12" stroke="#4E682B" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+
+        <div class="rococo-mirror-frame">
+          <svg class="rococo-frame-svg" viewBox="0 0 600 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Lapisan luar bergelombang (scalloped Rococo) -->
+            <path
+              d="M300 18C332 10 364 18 390 28C424 22 458 36 482 58C516 62 544 86 558 118C582 138 588 176 572 208C576 240 554 272 522 286C504 312 466 324 432 318C400 332 356 334 326 322C300 332 274 332 248 322C214 334 170 330 144 316C106 322 70 306 58 278C26 262 12 226 22 194C8 162 20 124 48 106C64 74 96 54 130 52C154 30 190 18 224 26C250 14 276 12 300 18Z"
+              fill="#C85A68"
+              stroke="#4E682B"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+            <!-- Ukiran dalam merah muda lembut -->
+            <ellipse
+              cx="300"
+              cy="170"
+              rx="244"
+              ry="132"
+              fill="#E2959E"
+              stroke="#4E682B"
+              stroke-width="2.5"
+            />
+            <!-- Kaca cermin krem hangat -->
+            <ellipse
+              cx="300"
+              cy="170"
+              rx="224"
+              ry="114"
+              fill="#FFFDF5"
+              stroke="#4E682B"
+              stroke-width="2.2"
+              stroke-dasharray="8 4"
+            />
+          </svg>
+
+          <div class="rococo-mirror-inner">
+            <h1 class="hero-display-title">Portfolio</h1>
+            <h2 id="owner-name" class="hero-owner-name">Janeeta Najla Raissa Putri</h2>
+          </div>
+        </div>
+
+        <!-- z-4: 4 buah lilin menyala di bagian bawah bingkai -->
+        <div class="hero-candles" aria-hidden="true">
+          <svg class="candle-svg" viewBox="0 0 260 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lilin 1 -->
+            <g class="candle-group">
+              <ellipse class="candle-glow" cx="38" cy="18" rx="14" ry="14" fill="#F59B38" fill-opacity="0.32" />
+              <path class="candle-flame" d="M38 6C43 13 44 20 38 22C32 20 33 13 38 6Z" fill="#F59B38" stroke="#4E682B" stroke-width="1.3" />
+              <rect x="29" y="24" width="18" height="40" rx="5" fill="#FFFDF5" stroke="#4E682B" stroke-width="2" />
+              <path d="M29 29C34 34 38 29 42 35C44 37 47 33 47 29" fill="#E2959E" stroke="#4E682B" stroke-width="1.4" />
+            </g>
+            <!-- Lilin 2 -->
+            <g class="candle-group">
+              <ellipse class="candle-glow" cx="98" cy="22" rx="14" ry="14" fill="#F59B38" fill-opacity="0.32" />
+              <path class="candle-flame" d="M98 10C103 17 104 24 98 26C92 24 93 17 98 10Z" fill="#F59B38" stroke="#4E682B" stroke-width="1.3" />
+              <rect x="89" y="28" width="18" height="36" rx="5" fill="#FFFDF5" stroke="#4E682B" stroke-width="2" />
+              <path d="M89 33C94 38 98 33 102 38C105 40 107 36 107 33" fill="#E2959E" stroke="#4E682B" stroke-width="1.4" />
+            </g>
+            <!-- Lilin 3 -->
+            <g class="candle-group">
+              <ellipse class="candle-glow" cx="162" cy="22" rx="14" ry="14" fill="#F59B38" fill-opacity="0.32" />
+              <path class="candle-flame" d="M162 10C167 17 168 24 162 26C156 24 157 17 162 10Z" fill="#F59B38" stroke="#4E682B" stroke-width="1.3" />
+              <rect x="153" y="28" width="18" height="36" rx="5" fill="#FFFDF5" stroke="#4E682B" stroke-width="2" />
+              <path d="M153 33C158 38 162 33 166 38C169 40 171 36 171 33" fill="#E2959E" stroke="#4E682B" stroke-width="1.4" />
+            </g>
+            <!-- Lilin 4 -->
+            <g class="candle-group">
+              <ellipse class="candle-glow" cx="222" cy="18" rx="14" ry="14" fill="#F59B38" fill-opacity="0.32" />
+              <path class="candle-flame" d="M222 6C227 13 228 20 222 22C216 20 217 13 222 6Z" fill="#F59B38" stroke="#4E682B" stroke-width="1.3" />
+              <rect x="213" y="24" width="18" height="40" rx="5" fill="#FFFDF5" stroke="#4E682B" stroke-width="2" />
+              <path d="M213 29C218 34 222 29 226 35C229 37 231 33 231 29" fill="#E2959E" stroke="#4E682B" stroke-width="1.4" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Identitas Peran, Hook & Tautan Sosial Media dari Bab 0 -->
+      <div class="hero-intro-scrap">
+        <p id="owner-role" class="badge badge-persona">
+          Penjelajah Logika — Calon Backend/Full-Stack Developer &amp; Penggemar Pemecahan Masalah (Problem Solving)
+        </p>
+        <p id="owner-hook" class="hero-hook">
+          Saya adalah Penjelajah Logika, siswa RPL yang suka bersepeda sambil mendengarkan musik dan sedang melatih diri membangun antarmuka web (UI) yang praktis, cepat, dan nyaman digunakan.
+        </p>
+        <div id="social-links" class="social-links">
+          <a
+            id="github-link"
+            class="btn btn-outline"
+            href="https://github.com/putrijaneeta69-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            id="instagram-link"
+            class="btn btn-outline"
+            href="https://instagram.com/naraja_1422"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram (@naraja_1422)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About & Resume Section (Asymmetric 40% / 60% Editorial Grid) -->
+    <section id="about-section" class="section about-section">
+      <div class="about-grid">
+        <!-- Kolom Kiri (40%): Bingkai Cermin Oval Hijau + Karakter Overlapping -->
+        <div class="about-visual-col">
+          <div class="moss-mirror-wrapper">
+            <div class="moss-mirror-frame">
+              <div class="moss-mirror-inner vintage-portrait">
+                <!-- Ilustrasi potret vintage di dalam cermin hijau -->
+                <svg class="portrait-illustration" viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi potret vintage Janeeta Najla Raissa Putri">
+                  <rect width="240" height="300" fill="#F4E493" />
+                  <circle cx="120" cy="112" r="78" fill="#FDF8C4" stroke="#E2959E" stroke-width="2" stroke-dasharray="5 4" />
+                  <!-- Daun latar -->
+                  <path d="M36 220C55 180 78 168 95 190" stroke="#7A9E47" stroke-width="3" stroke-linecap="round" />
+                  <path d="M204 220C185 180 162 168 145 190" stroke="#7A9E47" stroke-width="3" stroke-linecap="round" />
+                  <!-- Kerudung & Kebaya kutubaru biru langit -->
+                  <path d="M72 132C72 86 168 86 168 132C176 164 176 196 164 214H76C64 196 64 164 72 132Z" fill="#74B9D8" stroke="#4E682B" stroke-width="2.5" />
+                  <ellipse cx="120" cy="130" rx="34" ry="40" fill="#FFFDF5" stroke="#4E682B" stroke-width="2.2" />
+                  <!-- Wajah ramah -->
+                  <circle cx="107" cy="126" r="3" fill="#4E682B" />
+                  <circle cx="133" cy="126" r="3" fill="#4E682B" />
+                  <circle cx="100" cy="136" r="5" fill="#E2959E" fill-opacity="0.7" />
+                  <circle cx="140" cy="136" r="5" fill="#E2959E" fill-opacity="0.7" />
+                  <path d="M111 142C116 148 124 148 129 142" stroke="#C85A68" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Kebaya kutubaru + bros bunga -->
+                  <path d="M62 212C72 192 94 186 120 186C146 186 168 192 178 212L190 296H50L62 212Z" fill="#74B9D8" stroke="#4E682B" stroke-width="2.5" />
+                  <rect x="106" y="188" width="28" height="72" rx="8" fill="#5CA4C5" stroke="#4E682B" stroke-width="2" />
+                  <circle cx="120" cy="210" r="6" fill="#F59B38" stroke="#4E682B" stroke-width="1.8" />
+                  <!-- Kain bawahan lilac -->
+                  <path d="M58 258H182L190 298H50L58 258Z" fill="#9B8AC4" stroke="#4E682B" stroke-width="2.5" />
+                  <path d="M72 276C88 268 104 284 120 276C136 268 152 284 168 276" stroke="#FFFDF5" stroke-width="1.8" stroke-dasharray="4 4" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Overlapping 2D Character di sudut kiri bawah (z-index: 10) -->
+            <div class="overlapping-character" aria-hidden="true">
+              <svg viewBox="0 0 130 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sepeda mini & karakter berkebaya kutubaru + kain batik lilac -->
+                <circle cx="48" cy="112" r="16" stroke="#4E682B" stroke-width="2.6" fill="#FFFDF5" fill-opacity="0.7" />
+                <circle cx="96" cy="112" r="16" stroke="#4E682B" stroke-width="2.6" fill="#FFFDF5" fill-opacity="0.7" />
+                <path d="M48 112L66 86H86L96 112M66 86L72 112H48" stroke="#C85A68" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Karakter -->
+                <circle cx="66" cy="40" r="18" fill="#74B9D8" stroke="#4E682B" stroke-width="2.2" />
+                <circle cx="66" cy="42" r="12" fill="#FFFDF5" stroke="#4E682B" stroke-width="1.8" />
+                <circle cx="62" cy="41" r="1.8" fill="#4E682B" />
+                <circle cx="71" cy="41" r="1.8" fill="#4E682B" />
+                <path d="M62 46C65 49 68 49 71 46" stroke="#C85A68" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M52 58C56 54 76 54 80 58L84 84H48L52 58Z" fill="#74B9D8" stroke="#4E682B" stroke-width="2.2" />
+                <path d="M48 84H84L88 104H44L48 84Z" fill="#9B8AC4" stroke="#4E682B" stroke-width="2.2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (60%): Salam!, Biografi & 2x2 Matrix -->
+        <div class="about-bio-col">
+          <h2 class="greeting-display">Salam!</h2>
+          <div class="bio-paragraphs">
+            <p>
+              Nama saya <strong>Janeeta Najla Raissa Putri</strong>, seorang <em>Penjelajah Logika</em> dan siswa SMK jurusan Rekayasa Perangkat Lunak (RPL) yang sedang menempuh perjalanan belajar 3 tahun menuju peran Backend/Full-Stack Developer.
+            </p>
+            <p>
+              Di sela membangun antarmuka web yang praktis, cepat, dan nyaman digunakan, saya menyegarkan pikiran dengan bersepeda keliling kota sambil mendengarkan musik, lalu berburu camilan favorit.
+            </p>
+          </div>
+
+          <div class="credentials-matrix">
+            <div class="matrix-column">
+              <div class="matrix-item">
+                <h3 class="matrix-heading">Education</h3>
+                <p class="matrix-text">Siswa SMK — Jurusan Rekayasa Perangkat Lunak (RPL), target kompetensi 3 tahun SMK.</p>
+              </div>
+              <div class="matrix-item">
+                <h3 class="matrix-heading">Experiences</h3>
+                <p class="matrix-text">Membangun proyek Personal Portfolio &amp; Mini CMS berbasis frontend murni, arsitektur terpisah publik &amp; admin, serta katalog jurnal pribadi.</p>
+              </div>
+            </div>
+            <div class="matrix-column">
+              <div class="matrix-item">
+                <h3 class="matrix-heading">Tools</h3>
+                <p class="matrix-text">HTML5, CSS3, Vanilla JavaScript (ES6+), dan integrasi Supabase Client &amp; PostgreSQL RLS.</p>
+              </div>
+              <div class="matrix-item">
+                <h3 class="matrix-heading">Skills</h3>
+                <p class="matrix-text">UI/UX Responsif, Problem Solving, struktur kode modular &amp; reusable, serta eksekusi cepat berbasis fungsi inti.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section 3 Pilar (Grid 3 Kolom Statis) -->
+    <section id="pillars-section" class="section pillars-section">
+      <div id="pillars-header" class="section-header">
+        <h2 id="pillars-title" class="section-title">3 Pilar Minat &amp; Keahlian Utama</h2>
+      </div>
+      <div id="pillars-grid" class="pillars-grid">
+        <article id="pillar-1" class="card pillar-card">
+          <h3 id="pillar-1-title" class="card-title">Pilar 1 — Frontend &amp; Pengalaman Pengguna (UI/UX)</h3>
+          <p id="pillar-1-desc" class="card-text">
+            Saya paling penasaran bagaimana merancang tampilan website yang responsif, rapi, dan intuitif agar pengguna bisa langsung paham tanpa kebingungan.
+          </p>
+        </article>
+        <article id="pillar-2" class="card pillar-card">
+          <h3 id="pillar-2-title" class="card-title">Pilar 2 — Gowes, Musik &amp; Kuliner Santai</h3>
+          <p id="pillar-2-desc" class="card-text">
+            Di luar jam sekolah, saya sering menyegarkan pikiran dengan bersepeda keliling kota sambil mendengarkan musik, lalu ditutup dengan berburu camilan enak.
+          </p>
+        </article>
+        <article id="pillar-3" class="card pillar-card">
+          <h3 id="pillar-3-title" class="card-title">Pilar 3 — Eksekusi Praktis &amp; Cepat</h3>
+          <p id="pillar-3-desc" class="card-text">
+            Selama 3 tahun di SMK, saya membiasakan diri bekerja secara efisien—fokus membuat komponen kode yang ringan, reusable, dan langsung pada inti solusinya tanpa bertele-tele.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Galeri / Daftar Konten Dinamis (Read) -->
+    <section id="portfolio-section" class="section portfolio-section">
+      <div id="portfolio-header" class="section-header">
+        <h2 id="portfolio-title" class="section-title">Jurnal Rute Gowes, Playlist &amp; Rekomendasi Camilan</h2>
+        <p id="portfolio-subtitle" class="section-subtitle">
+          Katalog catatan jalur bersepeda seru, playlist lagu andalan saat gowes, serta ulasan tempat nyemil favorit.
+        </p>
+      </div>
+
+      <div id="portfolio-grid" class="portfolio-grid" aria-live="polite">
+        <!-- Card konten dirender secara dinamis oleh app.js -->
+      </div>
+
+      <p id="empty-state" class="empty-state hidden">
+        Belum ada catatan yang dipublikasikan saat ini.
+      </p>
+    </section>
+
+    <!-- 5. Section Penutup / Manifesto -->
+    <section id="manifesto-section" class="section manifesto-section">
+      <blockquote id="manifesto-quote" class="manifesto-quote">
+        "Eksekusi cepat, desain tepat; mulai dari yang paling fungsional dulu sebelum mempercantik detailnya."
+      </blockquote>
+    </section>
+
+    <!-- Contact Strip (ikon melingkar solid --accent-olive-dark) -->
+    <section id="contact-strip-section" class="contact-strip" aria-label="Tautan Kontak">
+      <a
+        class="contact-icon-btn"
+        href="https://github.com/putrijaneeta69-lab"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub"
+        aria-label="GitHub"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z" />
+        </svg>
+      </a>
+      <a
+        class="contact-icon-btn"
+        href="https://instagram.com/naraja_1422"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Instagram @naraja_1422"
+        aria-label="Instagram"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5Zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+        </svg>
+      </a>
+      <a
+        class="contact-icon-btn"
+        href="admin.html"
+        title="Admin Login"
+        aria-label="Admin Login"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3Z" />
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <!-- 6. Decorative Footer Banner + Copyright & Admin Login -->
+  <footer id="main-footer" class="main-footer">
+    <div class="rabbit-ribbon" aria-hidden="true"></div>
+    <div id="footer-container" class="container footer-content">
+      <p id="copyright-text" class="copyright-text">
+        &copy; 2026 Janeeta Najla Raissa Putri.
+      </p>
+      <a id="admin-login-link" class="admin-link" href="admin.html">Admin Login</a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Konten -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="modal-content" class="modal-content">
+      <button id="close-modal-btn" class="btn btn-close" type="button" aria-label="Tutup detail konten">
+        &times; Tutup
+      </button>
+      <img
+        id="modal-image"
+        class="modal-image"
+        src="https://placehold.co/600x400"
+        alt="Gambar sampul konten"
+      />
+      <div id="modal-body-wrapper" class="modal-body-wrapper">
+        <span id="modal-category" class="badge">Kategori</span>
+        <h3 id="modal-title" class="modal-title">Judul Konten</h3>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
