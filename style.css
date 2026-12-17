@@ -1,0 +1,1167 @@
+/* ==========================================================================
+   DESIGN.md — Whimsical Fairytale & Vintage Storybook Design System
+   Berlaku untuk index.html (Halaman Publik) dan admin.html (Mini CMS)
+   ========================================================================== */
+
+:root {
+  /* Primary & Background Colors */
+  --bg-parchment-light: #FDF8C4;
+  --bg-parchment-warm: #F4E493;
+  --bg-paper-scrap: #E8B872;
+
+  /* Brand & Accent Colors */
+  --accent-rose-primary: #C85A68;
+  --accent-rose-soft: #E2959E;
+  --accent-moss-green: #7A9E47;
+  --accent-olive-dark: #4E682B;
+  --accent-candle-glow: #F59B38;
+
+  /* Neutral & Special Colors */
+  --text-body-olive: #3F5222;
+  --pure-cream-white: #FFFDF5;
+  --illustration-sky: #74B9D8;
+  --illustration-lilac: #9B8AC4;
+
+  /* Typography */
+  --font-display: 'Great Vibes', cursive;
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+
+  /* Organic Shadows (Tanpa bayangan hitam pekat) */
+  --shadow-olive-soft: 0 8px 20px rgba(78, 104, 43, 0.15);
+  --shadow-olive-lift: 0 14px 28px rgba(78, 104, 43, 0.22);
+  --drop-shadow-illustration: drop-shadow(0 6px 12px rgba(78, 104, 43, 0.18));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-body-olive);
+  background: radial-gradient(
+    circle at 50% 25%,
+    var(--bg-parchment-light) 0%,
+    var(--bg-parchment-warm) 100%
+  );
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Paper Grain Overlay di seluruh halaman */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.storybook-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 52px;
+  flex: 1;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section {
+  margin-bottom: 64px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-body-olive);
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. HERO SECTION (Maximalist Scrapbook Collage & Z-Index Layering)
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  border-radius: 36px 26px 40px 28px;
+  border: 2px dashed rgba(78, 104, 43, 0.35);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 253, 245, 0.65) 0%,
+    rgba(244, 228, 147, 0.4) 100%
+  );
+  padding: 64px 28px 40px;
+  box-shadow: var(--shadow-olive-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-collage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.corner-curtain {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 190px;
+  height: auto;
+  z-index: 1;
+  filter: var(--drop-shadow-illustration);
+}
+
+.corner-stamp {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 102px;
+  height: 102px;
+  z-index: 1;
+  transform: rotate(6deg);
+  filter: var(--drop-shadow-illustration);
+}
+
+.pearl-garland {
+  position: absolute;
+  top: 10px;
+  width: 240px;
+  height: auto;
+  z-index: 2;
+  filter: var(--drop-shadow-illustration);
+}
+
+.pearl-left {
+  left: 60px;
+}
+
+.pearl-right {
+  right: 70px;
+}
+
+.corner-flora {
+  position: absolute;
+  bottom: -4px;
+  width: 180px;
+  height: auto;
+  z-index: 1;
+  filter: var(--drop-shadow-illustration);
+}
+
+.corner-flora-left {
+  left: 0;
+}
+
+.corner-flora-right {
+  right: 0;
+}
+
+/* Bingkai Cermin Oval Berukir Utama (max-width: 600px, z-3) */
+.hero-frame-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rococo-mirror-frame {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: var(--drop-shadow-illustration);
+}
+
+.rococo-mirror-frame:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.rococo-frame-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rococo-mirror-inner {
+  position: absolute;
+  inset: 16% 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 8vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--accent-rose-primary);
+  text-shadow:
+    -1px -1px 0 var(--accent-olive-dark),
+    1px -1px 0 var(--accent-olive-dark),
+    -1px 1px 0 var(--accent-olive-dark),
+    1px 1px 0 var(--accent-olive-dark),
+    0 4px 10px rgba(78, 104, 43, 0.22);
+  margin-bottom: 6px;
+}
+
+.hero-owner-name {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 2.3vw, 1.25rem);
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  letter-spacing: 0.02em;
+}
+
+/* Kupu-kupu & 4 Lilin Menyala (z-4) */
+.hero-butterfly {
+  position: absolute;
+  left: -14px;
+  top: 38%;
+  width: 68px;
+  height: auto;
+  z-index: 4;
+  filter: var(--drop-shadow-illustration);
+  animation: butterflyFloat 3.6s ease-in-out infinite;
+}
+
+.hero-butterfly .butterfly-wing {
+  transform-origin: 35px 32px;
+  animation: butterflyFlutter 0.9s ease-in-out infinite alternate;
+}
+
+.hero-candles {
+  position: relative;
+  margin-top: -36px;
+  width: 240px;
+  z-index: 4;
+  filter: var(--drop-shadow-illustration);
+}
+
+.candle-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.4s ease-in-out infinite alternate;
+}
+
+.candle-group:nth-child(2) .candle-flame {
+  animation-delay: 0.35s;
+}
+
+.candle-group:nth-child(3) .candle-flame {
+  animation-delay: 0.7s;
+}
+
+.candle-group:nth-child(4) .candle-flame {
+  animation-delay: 0.2s;
+}
+
+.candle-glow {
+  animation: glowPulse 1.6s ease-in-out infinite alternate;
+}
+
+/* Scrap Kertas Peran, Hook & Tombol Sosial Media */
+.hero-intro-scrap {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  background-color: rgba(255, 253, 245, 0.88);
+  border: 2px solid var(--accent-olive-dark);
+  border-radius: 28px 22px 32px 24px;
+  padding: 22px 26px;
+  text-align: center;
+  box-shadow: var(--shadow-olive-soft);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-olive-dark);
+  background-color: var(--bg-parchment-light);
+  border: 1.5px solid var(--accent-olive-dark);
+  border-radius: 9999px;
+  padding: 5px 14px;
+}
+
+.badge-persona {
+  background-color: rgba(226, 149, 158, 0.26);
+  border-color: var(--accent-rose-primary);
+  margin-bottom: 12px;
+}
+
+.hero-hook {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-body-olive);
+  max-width: 60ch;
+  margin: 0 auto 18px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   2. BUTTONS (Pill Shape & Organic Transitions)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent-olive-dark);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-olive-soft);
+}
+
+.btn-primary {
+  background-color: var(--accent-rose-primary);
+  color: var(--pure-cream-white);
+  border-color: var(--accent-olive-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-olive-dark);
+  color: var(--pure-cream-white);
+}
+
+.btn-outline {
+  background-color: var(--pure-cream-white);
+  color: var(--accent-olive-dark);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-rose-soft);
+  color: var(--pure-cream-white);
+}
+
+.btn-danger {
+  background-color: var(--accent-rose-primary);
+  color: var(--pure-cream-white);
+}
+
+.btn-danger:hover {
+  background-color: #a64350;
+}
+
+.btn-close {
+  background-color: var(--pure-cream-white);
+  color: var(--accent-olive-dark);
+}
+
+.btn-close:hover {
+  background-color: var(--accent-rose-primary);
+  color: var(--pure-cream-white);
+}
+
+/* ==========================================================================
+   3. ABOUT & RESUME SECTION (40% / 60% Asymmetric Editorial Grid)
+   ========================================================================== */
+
+.about-section {
+  background-color: rgba(255, 253, 245, 0.58);
+  border: 2px solid rgba(78, 104, 43, 0.35);
+  border-radius: 34px 28px 36px 26px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-olive-soft);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 32px;
+  align-items: center;
+}
+
+.about-visual-col {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.moss-mirror-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+}
+
+.moss-mirror-frame {
+  background-color: var(--accent-moss-green);
+  border: 4px solid var(--accent-olive-dark);
+  border-radius: 50%;
+  padding: 16px;
+  box-shadow: var(--shadow-olive-soft);
+  transition: transform 0.3s ease;
+}
+
+.moss-mirror-frame:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.moss-mirror-inner {
+  border-radius: 50%;
+  border: 3px dashed var(--pure-cream-white);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-parchment-warm);
+}
+
+.vintage-portrait .portrait-illustration {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: sepia(0.18) contrast(0.96);
+}
+
+/* Pop-out 2D Character di sudut kiri bawah cermin */
+.overlapping-character {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  width: 128px;
+  z-index: 10;
+  pointer-events: none;
+  filter: var(--drop-shadow-illustration);
+  transition: transform 0.3s ease;
+}
+
+.moss-mirror-wrapper:hover .overlapping-character {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.about-bio-col {
+  padding-right: 12px;
+}
+
+.greeting-display {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--accent-olive-dark);
+  margin-bottom: 14px;
+}
+
+.bio-paragraphs {
+  max-width: 60ch;
+  line-height: 1.6;
+  color: var(--text-body-olive);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* 2x2 Matrix Sub-Grid */
+.credentials-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding-top: 18px;
+  border-top: 2px dashed rgba(78, 104, 43, 0.3);
+}
+
+.matrix-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.matrix-heading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin-bottom: 4px;
+}
+
+.matrix-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-body-olive);
+}
+
+/* ==========================================================================
+   4. PILLARS, CARDS & PORTFOLIO GALLERY
+   ========================================================================== */
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--pure-cream-white);
+  border: 2px solid var(--accent-olive-dark);
+  border-radius: 28px 22px 30px 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-olive-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pillar-card {
+  background: linear-gradient(
+    180deg,
+    var(--pure-cream-white) 0%,
+    rgba(232, 184, 114, 0.25) 100%
+  );
+  border-style: dashed;
+}
+
+.pillar-card:hover,
+.portfolio-card:hover,
+.portfolio-card:focus-visible {
+  transform: translateY(-4px) rotate(1deg);
+  box-shadow: var(--shadow-olive-lift);
+  border-color: var(--accent-rose-primary);
+  outline: none;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: var(--text-body-olive);
+}
+
+/* Portfolio Card */
+.portfolio-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.portfolio-card-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-paper-scrap);
+  border-bottom: 2px solid var(--accent-olive-dark);
+  filter: sepia(0.08);
+}
+
+.portfolio-card-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.portfolio-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+}
+
+.portfolio-card-summary {
+  color: var(--text-body-olive);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--accent-olive-dark);
+  padding: 28px;
+  border: 2px dashed var(--accent-olive-dark);
+  border-radius: 28px 22px 30px 24px;
+  background-color: rgba(255, 253, 245, 0.78);
+}
+
+/* ==========================================================================
+   5. MANIFESTO & CONTACT STRIP
+   ========================================================================== */
+
+.manifesto-section {
+  background-color: rgba(232, 184, 114, 0.36);
+  border: 2px solid var(--accent-olive-dark);
+  border-left: 8px solid var(--accent-rose-primary);
+  border-radius: 28px 24px 30px 22px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow-olive-soft);
+  text-align: center;
+}
+
+.manifesto-quote {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent-olive-dark);
+}
+
+.contact-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.contact-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--accent-olive-dark);
+  color: var(--pure-cream-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-olive-soft);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-icon-btn:hover {
+  transform: scale(1.1);
+  background-color: var(--accent-rose-primary);
+}
+
+/* ==========================================================================
+   6. DECORATIVE FOOTER BANNER (Pita Kelinci Putih Melompat)
+   ========================================================================== */
+
+.main-footer {
+  background-color: var(--accent-rose-primary);
+  color: var(--pure-cream-white);
+  border-top: 3px solid var(--accent-olive-dark);
+  margin-top: auto;
+}
+
+.rabbit-ribbon {
+  width: 100%;
+  height: 68px;
+  background-color: var(--accent-rose-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='68' viewBox='0 0 120 68'%3E%3Cpath d='M34 45C29 45 25 41 26 37C27 33 32 30 38 30C43 30 47 26 51 21C55 15 62 12 69 14C71 7 68 1 72 0C75 0 77 5 76 11C79 7 83 5 85 7C87 9 84 16 79 22C85 23 89 27 89 32C89 36 85 39 80 40C77 40 74 39 71 37C68 42 63 46 57 49C62 52 65 56 63 59C61 61 55 59 50 54C44 55 39 50 34 45Z' fill='%23FFFDF5'/%3E%3Ccircle cx='14' cy='48' r='3' fill='%23E2959E'/%3E%3Ccircle cx='106' cy='22' r='2.5' fill='%23E2959E'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  border-bottom: 1.5px dashed rgba(255, 253, 245, 0.45);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.copyright-text {
+  color: var(--pure-cream-white);
+}
+
+.admin-link {
+  color: var(--pure-cream-white);
+  background-color: rgba(78, 104, 43, 0.45);
+  border: 1.5px solid var(--pure-cream-white);
+  border-radius: 9999px;
+  padding: 4px 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-link:hover {
+  background-color: var(--accent-olive-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   7. MODAL DETAIL KONTEN
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(63, 82, 34, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 1;
+  background-color: var(--pure-cream-white);
+  border: 3px solid var(--accent-olive-dark);
+  border-radius: 32px 24px 34px 26px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-olive-lift);
+}
+
+.modal-content .btn-close {
+  position: sticky;
+  top: 14px;
+  float: right;
+  margin: 14px;
+  z-index: 2;
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-paper-scrap);
+  border-bottom: 2px solid var(--accent-olive-dark);
+}
+
+.modal-body-wrapper {
+  padding: 26px;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin: 12px 0 14px;
+}
+
+.modal-body {
+  color: var(--text-body-olive);
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   8. ADMIN MINI CMS (admin.html)
+   ========================================================================== */
+
+.login-section {
+  display: flex;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--pure-cream-white);
+}
+
+.admin-ornament {
+  width: 160px;
+  margin: 0 auto 8px;
+}
+
+.admin-ornament svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.admin-script-title {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-card .section-subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-header .admin-script-title {
+  text-align: left;
+  margin-bottom: 2px;
+}
+
+.admin-header .section-subtitle {
+  margin: 0;
+  text-align: left;
+}
+
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-panel {
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin-bottom: 16px;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+}
+
+.form-input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 11px 18px;
+  border: 2px solid var(--accent-olive-dark);
+  border-radius: 9999px;
+  background-color: var(--bg-parchment-light);
+  color: var(--text-body-olive);
+  width: 100%;
+}
+
+.form-textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 14px 18px;
+  border: 2px solid var(--accent-olive-dark);
+  border-radius: 26px 20px 28px 22px;
+  background-color: var(--bg-parchment-light);
+  color: var(--text-body-olive);
+  width: 100%;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-rose-primary);
+  background-color: var(--pure-cream-white);
+  box-shadow: var(--shadow-olive-soft);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.form-feedback {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 9999px;
+}
+
+.form-feedback.error {
+  color: var(--pure-cream-white);
+  background-color: var(--accent-rose-primary);
+}
+
+.form-feedback.success {
+  color: var(--pure-cream-white);
+  background-color: var(--accent-moss-green);
+}
+
+.admin-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 2px dashed var(--accent-olive-dark);
+  border-radius: 26px 20px 28px 22px;
+  background-color: var(--bg-parchment-light);
+}
+
+.admin-item-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.admin-item-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-olive-dark);
+  margin: 8px 0 4px;
+}
+
+.admin-item-summary {
+  font-size: 0.9rem;
+  color: var(--text-body-olive);
+}
+
+/* ==========================================================================
+   9. KEYFRAME ANIMATIONS (Candle Flicker & Butterfly Flutter)
+   ========================================================================== */
+
+@keyframes candleFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.96, 1.05) rotate(-1deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.24;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  100% {
+    transform: scaleX(0.72) rotate(3deg);
+  }
+}
+
+@keyframes butterflyFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-bio-col {
+    padding-right: 0;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pearl-garland {
+    width: 165px;
+  }
+
+  .pearl-left {
+    left: 20px;
+  }
+
+  .pearl-right {
+    right: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .storybook-container {
+    padding: 18px 14px 40px;
+  }
+
+  .hero-section {
+    padding: 54px 16px 28px;
+  }
+
+  .corner-curtain {
+    width: 130px;
+  }
+
+  .corner-stamp {
+    width: 72px;
+    height: 72px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .pearl-garland {
+    display: none;
+  }
+
+  .corner-flora {
+    width: 110px;
+  }
+
+  .hero-butterfly {
+    width: 48px;
+    left: -4px;
+  }
+
+  .hero-candles {
+    width: 180px;
+    margin-top: -24px;
+  }
+
+  .about-section {
+    padding: 26px 18px;
+  }
+
+  .credentials-matrix {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .overlapping-character {
+    width: 104px;
+    left: -10px;
+    bottom: -14px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
